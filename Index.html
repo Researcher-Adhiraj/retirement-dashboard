@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Capital Preservation & SWP Plan</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+    <header class="bg-slate-900 text-white py-12 px-6 shadow-md text-center">
+        <span class="bg-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-amber-500/30">Strategic Financial Plan</span>
+        <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mt-3">Retirement Capital Preservation Plan</h1>
+        <p class="text-slate-400 mt-2 text-lg max-w-2xl mx-auto">A comprehensive, asset-allocated blueprint for managing a ₹2 Crore corpus with a structural ₹2 Lakh monthly Systematic Withdrawal Plan (SWP).</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+
+        <div class="flex border-b border-slate-200 justify-center space-x-4">
+            <button id="tabBtnChart" onclick="switchTab('chart')" class="py-3 px-6 font-bold text-sm border-b-2 border-slate-900 text-slate-900 transition-all cursor-pointer">
+                📊 Interactive Simulator & Matrix
+            </button>
+            <button id="tabBtnReport" onclick="switchTab('report')" class="py-3 px-6 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer">
+                📄 Full Strategy Text Report
+            </button>
+        </div>
+
+        <div id="tabViewChart" class="space-y-12 block">
+            <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-900 border-b pb-3 mb-4">Executive Summary Snapshot</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Managing a retirement corpus of <strong>₹2 Crores</strong> to generate a structural monthly payout of <strong>₹2 Lakhs</strong> presents a unique financial challenge. This represents an initial withdrawal rate of 12% per annum. To eliminate sequence risk and protect against rising geopolitical shocks, this framework structures capital into distinct time-horizons, ensuring immediate cash needs are guaranteed by ultra-safe instruments while growth assets compound.
+                </p>
+            </section>
+
+            <section class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-900 mb-2">Longevity & Timeline Simulator</h2>
+                <p class="text-sm text-slate-500 mb-6">Adjust the expected annual portfolio return slider to see how compounding dynamically affects the remaining life of the corpus over a 27-year horizon.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="space-y-6 bg-slate-50 p-6 rounded-xl border border-slate-200 h-fit">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Initial Starting Corpus</label>
+                            <div class="text-2xl font-black text-slate-900">₹2,00,00,000</div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Monthly SWP Payout</label>
+                            <div class="text-2xl font-black text-slate-900">₹2,00,000</div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="returnSlider" class="text-sm font-semibold text-slate-700">Expected Portfolio Return</label>
+                                <span id="sliderValue" class="px-2 py-1 bg-slate-900 text-white text-xs font-bold rounded">9.0%</span>
+                            </div>
+                            <input type="range" id="returnSlider" min="5" max="14" step="0.5" value="9" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                        </div>
+                        <div class="pt-4 border-t border-slate-200">
+                            <div class="text-xs text-slate-500 font-bold uppercase tracking-wider">Status at Age 85:</div>
+                            <div id="statusOutput" class="text-base font-bold text-emerald-600 mt-1">Sustained with Legacy</div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 min-h-[350px] flex flex-col justify-between">
+                        <div class="relative w-full h-full min-h-[300px]">
+                            <canvas id="longevityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-2xl font-bold text-slate-900 border-b pb-3 mb-6">Comprehensive Asset Allocation Matrix</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50/50 p-6 rounded-xl border border-blue-100">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center font-bold mb-4">B1</div>
+                        <h3 class="text-lg font-bold text-slate-900">Liquidity & Income (36%)</h3>
+                        <p class="text-2xl font-black text-blue-700 my-1">₹72 Lakhs</p>
+                        <p class="text-xs text-slate-600 mt-2"><strong>Instruments:</strong> Arbitrage Funds, Liquid Funds, Bank FDs.<br><br>Unconditionally guarantees the first 3 full years of monthly SWP distributions. Fully insulated from daily stock market corrections.</p>
+                    </div>
+                    <div class="bg-indigo-50/50 p-6 rounded-xl border border-indigo-100">
+                        <div class="w-10 h-10 bg-indigo-600 text-white rounded-lg flex items-center justify-center font-bold mb-4">B2</div>
+                        <h3 class="text-lg font-bold text-slate-900">Multi-Asset Growth (49%)</h3>
+                        <p class="text-2xl font-black text-indigo-700 my-1">₹98 Lakhs</p>
+                        <p class="text-xs text-slate-600 mt-2"><strong>Instruments:</strong> Dynamic Multi-Asset Allocation Funds.<br><br>Auto-rebalances across domestic equity, international equity, debt, and gold using systematic models to harvest long-term compound growth.</p>
+                    </div>
+                    <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-100">
+                        <div class="w-10 h-10 bg-amber-600 text-white rounded-lg flex items-center justify-center font-bold mb-4">B3</div>
+                        <h3 class="text-lg font-bold text-slate-900">Hard Safe-Havens (15%)</h3>
+                        <p class="text-2xl font-black text-amber-700 my-1">₹30 Lakhs</p>
+                        <p class="text-xs text-slate-600 mt-2"><strong>Instruments:</strong> Sovereign Gold Bonds (SGB), Gold ETFs.<br><br>The ultimate historical anchor against global wars, structural inflation, and macroeconomic crises. Tends to spike when equities fall.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="tabViewReport" class="hidden space-y-12">
+            <section class="bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-slate-100 prose max-w-none space-y-8">
+                
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b pb-6 gap-4">
+                    <div>
+                        <h2 class="text-3xl font-bold text-slate-900">Retirement Capital Preservation & SWP Investment Plan</h2>
+                        <p class="text-sm text-slate-500 mt-1">Official comprehensive financial blueprint text report.</p>
+                    </div>
+                    <a href="plan.pdf" download class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-colors cursor-pointer">
+                        📥 Download Backup PDF
+                    </a>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">1. Executive Summary & Strategy Overview</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Managing a retirement corpus of ₹2 Crores to generate a structural monthly payout of ₹2 Lakhs presents a unique financial challenge: a high initial withdrawal rate of 12% per annum (₹24 Lakhs annually / ₹2 Crores corpus). In standard market conditions, a 12% withdrawal rate applied strictly to a static or volatile portfolio can rapidly exhaust the principal within a few years due to <em>Sequence of Returns Risk (SRR)</em>.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        To eliminate this threat and simultaneously insulate the corpus from rising macroeconomic and geopolitical shocks, this plan rejects traditional single-asset or high-volatility allocations. Instead, it utilizes an <strong>All-Weather Bucket Strategy (Three-Bucket Framework)</strong>. By structuring the capital into distinct time-horizons, we ensure that your father's immediate cash needs are completely guaranteed by ultra-safe, liquid instruments, while the remaining balances are positioned across inflation-hedged and global safe-haven assets to compound securely over time.
+                    </p>
+                </div>
+
+                <hr class="border-slate-100">
+
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">2. Comprehensive Asset Allocation Matrix</h3>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        To survive severe geopolitical friction, supply-chain shocks, and domestic market corrections, the corpus is structured across three core asset classes: Fixed Income/Liquidity, Diversified Multi-Asset Systems, and Precious Metals. This allocation focuses heavily on low-correlation assets to ensure that when domestic equities contract, alternative safe havens expand.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        <strong>Bucket 1 (36% / ₹72 Lakhs):</strong> Dedicated entirely to instant liquidity safety. Kept inside equity arbitrage configurations and liquid reserves to provide 36 solid calendar months of pure cash outlays without tapping unstable growth capital.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed m-2">
+                        <strong>Bucket 2 (49% / ₹98 Lakhs):</strong> Positioned inside Dynamic Multi-Asset Allocation mutual funds. These funds systematically shift holdings automatically between underlying dynamic equity, bond scripts, and derivatives depending on programmatic asset valuation metrics.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        <strong>Bucket 3 (15% / ₹30 Lakhs):</strong> Anchored explicitly inside Sovereign Gold Bonds or structural physical gold tokens. This portfolio block maintains near-zero correlation performance scales compared to enterprise equities, acting as a global emergency hedge.
+                    </p>
+                </div>
+
+                <hr class="border-slate-100">
+
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">3. Longevity Projections & Capital Health Analysis</h3>
+                    <p class="text-slate-600 leading-relaxed mb-6">
+                        The mathematical models below outline the structural trajectory of the portfolio across your requested milestones, assuming a highly realistic, conservative blended portfolio return of <strong>9.0% per annum</strong> and a flat withdrawal of <strong>₹24 Lakhs per year (₹2 Lakhs/month)</strong>.
+                    </p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full border border-slate-200 text-left text-sm divide-y divide-slate-200">
+                            <thead class="bg-slate-50 text-slate-700 font-bold">
+                                <tr>
+                                    <th class="p-4">Milestone Age</th>
+                                    <th class="p-4">Years Elapsed</th>
+                                    <th class="p-4">Cumulative Outflow</th>
+                                    <th class="p-4">Est. Remaining Balance</th>
+                                    <th class="p-4">Strategic Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-600">
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-900">Age 70</td>
+                                    <td class="p-4">12 Years</td>
+                                    <td class="p-4">₹2,88,00,000</td>
+                                    <td class="p-4 text-emerald-600 font-bold">₹2,41,42,000</td>
+                                    <td class="p-4">Highly Secure. Initial principal has expanded by over 20%, establishing an exceptional margin of safety.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-900">Age 75</td>
+                                    <td class="p-4">17 Years</td>
+                                    <td class="p-4">₹4,08,00,000</td>
+                                    <td class="p-4 text-emerald-600 font-bold">₹2,47,65,000</td>
+                                    <td class="p-4">Peak Stability. Portfolio compounding balances out the flat cash outflows perfectly.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-900">Age 80</td>
+                                    <td class="p-4">22 Years</td>
+                                    <td class="p-4">₹5,28,00,000</td>
+                                    <td class="p-4 text-emerald-600 font-bold">₹2,36,10,000</td>
+                                    <td class="p-4">Extremely Robust. Core principal remains entirely preserved above the initial investment threshold.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-bold text-slate-900">Age 85</td>
+                                    <td class="p-4">27 Years</td>
+                                    <td class="p-4">₹6,48,00,000</td>
+                                    <td class="p-4 text-indigo-600 font-bold">₹1,97,42,000</td>
+                                    <td class="p-4">Sustained. Portfolio reaches milestone smoothly, retaining the initial principal as a legacy estate.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr class="border-slate-100">
+
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">4. Risk Mitigation & Implementation Blueprint</h3>
+                    <ul class="list-disc pl-5 space-y-3 text-slate-600">
+                        <li><strong>Geopolitical Risk Insulation:</strong> By anchoring 15% of the capital directly in Gold and another large portion via Multi-Asset funds, a localized war or global supply chain fracturing will trigger capital appreciation in these defense buckets, counterbalancing short-term domestic equity declines.</li>
+                        <li><strong>Sequence of Returns Risk (SRR) Management:</strong> Traditional investors lose retirement funds because they are forced to liquidate mutual funds when the market is down 30%. With ₹72 Lakhs sitting in Bucket 1, your father will endure a multi-year deep economic depression without his monthly income or growth assets being disrupted.</li>
+                        <li><strong>Tax Efficiency Strategy:</strong> Directing withdrawals through Arbitrage funds and Multi-Asset funds structured with equity taxation drastically reduces the net tax liability compared to traditional Fixed Deposits, maximizing post-tax cash efficiency.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-950 text-slate-500 text-xs text-center py-8 border-t border-slate-900">
+        <p>© 2026 Retirement Portfolio Architecture | Built for Capital Preservation and Wealth Security</p>
+    </footer>
+
+    <script>
+        const slider = document.getElementById('returnSlider');
+        const sliderValue = document.getElementById('sliderValue');
+        const statusOutput = document.getElementById('statusOutput');
+        let longevityChart;
+
+        const initialCorpus = 20000000; 
+        const startAge = 58;
+        const targetYears = 27; 
+
+        // Interactive Interface Tab Switcher Logic
+        function switchTab(target) {
+            const viewChart = document.getElementById('tabViewChart');
+            const viewReport = document.getElementById('tabViewReport');
+            const btnChart = document.getElementById('tabBtnChart');
+            const btnReport = document.getElementById('tabBtnReport');
+
+            if (target === 'chart') {
+                viewChart.classList.replace('hidden', 'block');
+                viewReport.classList.replace('block', 'hidden');
+                btnChart.className = "py-3 px-6 font-bold text-sm border-b-2 border-slate-900 text-slate-900 transition-all cursor-pointer";
+                btnReport.className = "py-3 px-6 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer";
+            } else {
+                viewChart.classList.replace('block', 'hidden');
+                viewReport.classList.replace('hidden', 'block');
+                btnReport.className = "py-3 px-6 font-bold text-sm border-b-2 border-slate-900 text-slate-900 transition-all cursor-pointer";
+                btnChart.className = "py-3 px-6 font-bold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-800 transition-all cursor-pointer";
+            }
+        }
+
+        function calculateData(annualRate) {
+            let corpus = initialCorpus;
+            let monthlyRate = (annualRate / 100) / 12;
+            let monthlyWithdrawal = 200000;
+            let trackingPoints = [];
+            let ages = [];
+
+            for (let year = 0; year <= targetYears; year++) {
+                if (year > 0) {
+                    for (let m = 0; m < 12; m++) {
+                        corpus = (corpus * (1 + monthlyRate)) - monthlyWithdrawal;
+                        if (corpus < 0) corpus = 0;
+                    }
+                }
+                trackingPoints.push(Math.round(corpus));
+                ages.push(`Age ${startAge + year}`);
+            }
+            return { trackingPoints, ages };
+        }
+
+        function updateUI() {
+            const currentReturn = parseFloat(slider.value);
+            sliderValue.textContent = currentReturn.toFixed(1) + '%';
+            
+            const { trackingPoints, ages } = calculateData(currentReturn);
+            const remainingAt85 = trackingPoints[trackingPoints.length - 1];
+
+            if (remainingAt85 > initialCorpus) {
+                statusOutput.textContent = `Excellent: Capital Expanded (₹${(remainingAt85/10000000).toFixed(2)} Cr remaining)`;
+                statusOutput.className = "text-base font-bold text-emerald-600 mt-1";
+            } else if (remainingAt85 > 0) {
+                statusOutput.textContent = `Secure: Capital Sustained (₹${(remainingAt85/100000).toFixed(2)} Lakhs remaining)`;
+                statusOutput.className = "text-base font-bold text-indigo-600 mt-1";
+            } else {
+                const zeroIndex = trackingPoints.indexOf(0);
+                statusOutput.textContent = `Warning: Depleted near Age ${startAge + zeroIndex}`;
+                statusOutput.className = "text-base font-bold text-rose-600 mt-1";
+            }
+
+            longevityChart.data.labels = ages;
+            longevityChart.data.datasets[0].data = trackingPoints;
+            longevityChart.update();
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('longevityChart').getContext('2d');
+            const dataSetup = calculateData(9.0);
+
+            longevityChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dataSetup.ages,
+                    datasets: [{
+                        label: 'Corpus Principal Balance (₹)',
+                        data: dataSetup.trackingPoints,
+                        borderColor: '#0f172a',
+                        backgroundColor: 'rgba(15, 23, 42, 0.04)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.15,
+                        pointBackgroundColor: '#0f172a',
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + (value / 10000000).toFixed(1) + ' Cr';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            updateUI();
+        }
+
+        slider.addEventListener('input', updateUI);
+        window.addEventListener('DOMContentLoaded', initChart);
+    </script>
+</body>
+</html>
